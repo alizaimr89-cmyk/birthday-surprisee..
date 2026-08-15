@@ -1,0 +1,2450 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* =====================================================
+   NO SCROLLING
+===================================================== */
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    margin:0;
+    padding:0;
+
+    overflow:hidden;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#0c0613;
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   SCREEN SYSTEM
+===================================================== */
+
+.screen{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:scale(1.04);
+
+    transition:
+
+        opacity .7s ease,
+
+        transform .7s ease,
+
+        visibility .7s ease;
+
+    overflow:hidden;
+
+}
+
+
+.screen.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:scale(1);
+
+    z-index:10;
+
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.screen::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(255,73,174,.18),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 80% 80%,
+        rgba(158,79,255,.20),
+        transparent 30%
+    );
+
+    pointer-events:none;
+
+}
+
+
+/* =====================================================
+   GENERAL BUTTON
+===================================================== */
+
+.main-btn,
+.photo-btn,
+.surprise-btn{
+
+    position:relative;
+
+    z-index:50;
+
+    border:none;
+
+    padding:14px 30px;
+
+    border-radius:50px;
+
+    background:
+
+    linear-gradient(
+        45deg,
+        #ff4fac,
+        #a855f7
+    );
+
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    box-shadow:
+
+    0 0 25px rgba(255,79,172,.35);
+
+    transition:.3s;
+
+}
+
+
+.main-btn:hover,
+.photo-btn:hover,
+.surprise-btn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+
+    0 0 35px rgba(255,79,172,.65);
+
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+.music-btn{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    border:1px solid #ff70c7;
+
+    background:#24102f;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    z-index:999;
+
+}
+
+
+/* =====================================================
+   SCREEN 1
+===================================================== */
+
+#screen1{
+
+    background:
+
+    radial-gradient(
+        circle at center,
+        #39133e,
+        #0c0613 70%
+    );
+
+}
+
+
+.intro{
+
+    position:relative;
+
+    z-index:20;
+
+    padding:25px;
+
+}
+
+
+.tiny{
+
+    color:#ff9cda;
+
+    letter-spacing:4px;
+
+    font-size:12px;
+
+}
+
+
+.intro h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:100px;
+
+    color:#ffd5f3;
+
+    margin:15px 0;
+
+    text-shadow:
+
+    0 0 15px #ff4fac,
+
+    0 0 40px #ff4fac;
+
+}
+
+
+.intro-text{
+
+    color:#cfc1d4;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.background-hearts span{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    font-size:25px;
+
+    animation:floatHeart 8s linear infinite;
+
+    opacity:.6;
+
+}
+
+
+.background-hearts span:nth-child(1){
+
+    left:10%;
+    animation-delay:1s;
+
+}
+
+.background-hearts span:nth-child(2){
+
+    left:25%;
+    animation-delay:3s;
+
+}
+
+.background-hearts span:nth-child(3){
+
+    left:45%;
+    animation-delay:5s;
+
+}
+
+.background-hearts span:nth-child(4){
+
+    left:65%;
+    animation-delay:2s;
+
+}
+
+.background-hearts span:nth-child(5){
+
+    left:80%;
+    animation-delay:4s;
+
+}
+
+.background-hearts span:nth-child(6){
+
+    left:90%;
+    animation-delay:6s;
+
+}
+
+
+@keyframes floatHeart{
+
+    0%{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-110vh)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   SCREEN 2
+===================================================== */
+
+#screen2{
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #18091f,
+        #32103c,
+        #120719
+    );
+
+}
+
+
+.birthday{
+
+    position:relative;
+
+    z-index:20;
+
+    max-width:750px;
+
+    padding:20px;
+
+}
+
+
+.date{
+
+    display:inline-block;
+
+    padding:7px 20px;
+
+    border:1px solid #ff80ca;
+
+    border-radius:30px;
+
+    color:#ffb6e4;
+
+    letter-spacing:2px;
+
+    font-size:13px;
+
+}
+
+
+.birthday h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:90px;
+
+    color:#ffd5f2;
+
+    margin:15px 0 0;
+
+    text-shadow:
+
+    0 0 20px #ff4fac;
+
+}
+
+
+.birthday h2{
+
+    color:#f5c4e9;
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+}
+
+
+.birthday p{
+
+    color:#bfb1c4;
+
+    line-height:1.8;
+
+}
+
+
+.cake{
+
+    font-size:90px;
+
+    margin:20px 0;
+
+    animation:cakeFloat 2s infinite alternate;
+
+}
+
+
+@keyframes cakeFloat{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+
+/* =====================================================
+   PHOTO SCREENS
+===================================================== */
+
+.photo-screen{
+
+    flex-direction:column;
+
+    background:
+
+    radial-gradient(
+        circle at center,
+        #35143d,
+        #100815 75%
+    );
+
+}
+
+
+.photo-heading{
+
+    position:relative;
+
+    z-index:20;
+
+    margin-bottom:18px;
+
+}
+
+
+.photo-heading span{
+
+    color:#ff8bd1;
+
+    letter-spacing:3px;
+
+    font-size:11px;
+
+}
+
+
+.photo-heading h2{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:55px;
+
+    color:#ffd2f0;
+
+    margin:5px 0;
+
+}
+
+
+.photo-heading p{
+
+    color:#aaa;
+
+}
+
+
+/* =====================================================
+   SINGLE PHOTO
+===================================================== */
+
+.single-photo{
+
+    position:relative;
+
+    z-index:20;
+
+    width:270px;
+
+    padding:10px 10px 30px;
+
+    background:white;
+
+    transform:rotate(-3deg);
+
+    box-shadow:
+
+    0 20px 60px rgba(0,0,0,.5);
+
+    margin-bottom:20px;
+
+    transition:.4s;
+
+}
+
+
+.single-photo:hover{
+
+    transform:
+
+    rotate(0deg)
+
+    scale(1.03);
+
+}
+
+
+.single-photo img{
+
+    display:block;
+
+    width:100%;
+
+    height:290px;
+
+    object-fit:cover;
+
+}
+
+
+.single-photo p{
+
+    color:#3c1735;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:24px;
+
+    margin-top:7px;
+
+}
+
+
+/* =====================================================
+   PHOTO GRID
+===================================================== */
+
+.photo-grid{
+
+    position:relative;
+
+    z-index:20;
+
+    display:grid;
+
+    gap:18px;
+
+    width:min(850px,90%);
+
+    margin-bottom:20px;
+
+}
+
+
+.photo-grid.three{
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+}
+
+
+.photo-grid.four{
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+}
+
+
+.memory-photo{
+
+    padding:7px;
+
+    background:white;
+
+    box-shadow:
+
+    0 15px 40px rgba(0,0,0,.5);
+
+    transition:.4s;
+
+}
+
+
+.memory-photo:nth-child(even){
+
+    transform:rotate(3deg);
+
+}
+
+
+.memory-photo:nth-child(odd){
+
+    transform:rotate(-3deg);
+
+}
+
+
+.memory-photo:hover{
+
+    transform:
+
+    rotate(0deg)
+
+    scale(1.08);
+
+    z-index:100;
+
+}
+
+
+.memory-photo img{
+
+    display:block;
+
+    width:100%;
+
+    height:210px;
+
+    object-fit:cover;
+
+}
+
+
+/* =====================================================
+   LETTER SCREEN
+===================================================== */
+
+#screen7{
+
+    background:
+
+    radial-gradient(
+        circle,
+        #3c1644,
+        #100714 70%
+    );
+
+}
+
+
+.letter-page{
+
+    position:relative;
+
+    z-index:20;
+
+}
+
+
+.envelope{
+
+    width:250px;
+
+    height:160px;
+
+    margin:0 auto 20px;
+
+    background:#f5b4dc;
+
+    border-radius:8px;
+
+    position:relative;
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.5);
+
+}
+
+
+.envelope-top{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    border-left:
+    125px solid transparent;
+
+    border-right:
+    125px solid transparent;
+
+    border-top:
+    90px solid #df83bc;
+
+}
+
+
+.letter-icon{
+
+    position:absolute;
+
+    top:60px;
+
+    left:0;
+    right:0;
+
+    font-size:35px;
+
+    z-index:2;
+
+}
+
+
+.letter-page h2{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:60px;
+
+    color:#ffd0ed;
+
+}
+
+
+.letter-page p{
+
+    color:#aaa;
+
+    margin:5px 0 20px;
+
+}
+
+
+/* =====================================================
+   REASONS
+===================================================== */
+
+#screen8{
+
+    background:
+
+    radial-gradient(
+        circle at center,
+        #301239,
+        #100714 75%
+    );
+
+}
+
+
+.reasons-page{
+
+    position:relative;
+
+    z-index:20;
+
+    width:min(900px,92%);
+
+}
+
+
+.reasons-page > span{
+
+    color:#ff8bd1;
+
+    letter-spacing:3px;
+
+    font-size:11px;
+
+}
+
+
+.reasons-page h2{
+
+    font-family:'Great Vibes',cursive;
+
+    color:#ffd1ee;
+
+    font-size:58px;
+
+    margin:5px 0 25px;
+
+}
+
+
+.reason-container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+
+.reason-card{
+
+    padding:20px 12px;
+
+    border:
+    1px solid rgba(255,128,210,.2);
+
+    border-radius:18px;
+
+    background:
+    rgba(255,255,255,.04);
+
+    transition:.3s;
+
+}
+
+
+.reason-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+.reason-emoji{
+
+    font-size:35px;
+
+}
+
+
+.reason-card h3{
+
+    font-size:14px;
+
+    color:#ffb7e5;
+
+    margin:8px 0;
+
+}
+
+
+.reason-card p{
+
+    color:#999;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+}
+
+
+/* =====================================================
+   SCREEN 9
+===================================================== */
+
+#screen9{
+
+    background:
+
+    radial-gradient(
+        circle,
+        #45134d,
+        #100714 70%
+    );
+
+}
+
+
+.final-content{
+
+    position:relative;
+
+    z-index:20;
+
+}
+
+
+.gift{
+
+    font-size:100px;
+
+    animation:giftMove 1.5s infinite alternate;
+
+}
+
+
+@keyframes giftMove{
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(-5deg);
+
+    }
+
+    to{
+
+        transform:
+        translateY(-12px)
+        rotate(5deg);
+
+    }
+
+}
+
+
+.final-content h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:75px;
+
+    color:#ffd3ef;
+
+    margin:10px 0;
+
+}
+
+
+.final-content p{
+
+    color:#aaa;
+
+    margin-bottom:25px;
+
+}
+
+
+/* =====================================================
+   SCREEN 10
+===================================================== */
+
+#screen10{
+
+    background:
+
+    radial-gradient(
+        circle at center,
+        #58184f,
+        #130719 75%
+    );
+
+}
+
+
+.final-message{
+
+    position:relative;
+
+    z-index:20;
+
+    max-width:700px;
+
+    padding:25px;
+
+}
+
+
+.big-heart{
+
+    font-size:90px;
+
+    animation:heartBeat 1s infinite;
+
+}
+
+
+@keyframes heartBeat{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.18);
+
+    }
+
+}
+
+
+.final-message h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:80px;
+
+    color:#ffd3ef;
+
+    text-shadow:
+
+    0 0 25px #ff4fac;
+
+}
+
+
+.final-message h2{
+
+    color:#ffb9e4;
+
+    margin:5px 0 15px;
+
+}
+
+
+.final-message p{
+
+    color:#c4b5c7;
+
+    line-height:1.8;
+
+}
+
+
+.final-date{
+
+    margin-top:20px;
+
+    color:#ff77c9;
+
+    letter-spacing:5px;
+
+}
+
+
+.forever{
+
+    margin-top:20px;
+
+    font-size:18px;
+
+}
+
+
+/* =====================================================
+   LETTER MODAL
+===================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+    rgba(5,2,8,.90);
+
+    z-index:1000;
+
+    padding:20px;
+
+}
+
+
+.modal.show{
+
+    display:flex;
+
+}
+
+
+.letter-box{
+
+    width:min(600px,95%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    border:1px solid #ff6ec5;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #28102f,
+        #110817
+    );
+
+    box-shadow:
+
+    0 0 70px rgba(255,70,180,.3);
+
+    position:relative;
+
+    animation:modalOpen .5s ease;
+
+}
+
+
+@keyframes modalOpen{
+
+    from{
+
+        transform:scale(.7);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+.close-btn{
+
+    position:absolute;
+
+    top:12px;
+    right:18px;
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+}
+
+
+.letter-heart{
+
+    font-size:50px;
+
+}
+
+
+.letter-box h2{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:55px;
+
+    color:#ffd0ed;
+
+}
+
+
+.letter-box p{
+
+    color:#c8bdca;
+
+    line-height:1.8;
+
+    margin:15px 0;
+
+}
+
+
+.letter-box .love{
+
+    color:#ff9bd8;
+
+    font-size:18px;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px){
+
+    .intro h1{
+
+        font-size:65px;
+
+    }
+
+
+    .birthday h1{
+
+        font-size:65px;
+
+    }
+
+
+    .birthday h2{
+
+        font-size:21px;
+
+    }
+
+
+    .photo-heading h2{
+
+        font-size:40px;
+
+    }
+
+
+    .photo-grid.three{
+
+        width:92%;
+
+        gap:10px;
+
+    }
+
+
+    .photo-grid.four{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+        width:90%;
+
+        gap:12px;
+
+    }
+
+
+    .memory-photo img{
+
+        height:145px;
+
+    }
+
+
+    .single-photo{
+
+        width:220px;
+
+    }
+
+
+    .single-photo img{
+
+        height:240px;
+
+    }
+
+
+    .reason-container{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+        gap:10px;
+
+    }
+
+
+    .reasons-page h2{
+
+        font-size:45px;
+
+    }
+
+
+    .reason-card{
+
+        padding:12px 8px;
+
+    }
+
+
+    .final-content h1{
+
+        font-size:55px;
+
+    }
+
+
+    .final-message h1{
+
+        font-size:58px;
+
+    }
+
+
+    .letter-box{
+
+        padding:30px 22px;
+
+    }
+
+}
+/* =====================================================
+   SCREEN 11 - FINAL BIRTHDAY
+===================================================== */
+
+.final-birthday{
+
+    background:
+    radial-gradient(
+        circle at center,
+        #551642,
+        #170818 75%
+    );
+
+}
+
+
+.final-birthday-content{
+
+    position:relative;
+
+    z-index:20;
+
+    width:min(650px,90%);
+
+    padding:20px;
+
+}
+
+
+.final-small{
+
+    color:#ff91d3;
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+}
+
+
+.final-birthday-content h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:65px;
+
+    color:#ffd3ef;
+
+    margin:5px 0 0;
+
+    text-shadow:
+
+    0 0 20px #ff4fac;
+
+}
+
+
+.final-birthday-content h2{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:40px;
+
+    color:#ff9bd8;
+
+    margin-bottom:12px;
+
+}
+
+
+.final-photo{
+
+    width:190px;
+
+    height:220px;
+
+    padding:8px;
+
+    background:white;
+
+    margin:0 auto 15px;
+
+    transform:rotate(-3deg);
+
+    box-shadow:
+
+    0 15px 45px rgba(0,0,0,.55);
+
+    transition:.4s;
+
+}
+
+
+.final-photo:hover{
+
+    transform:
+    rotate(0)
+    scale(1.05);
+
+}
+
+
+.final-photo img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+
+.final-birthday-text{
+
+    color:#d0c0d0;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    max-width:570px;
+
+    margin:0 auto 12px;
+
+}
+
+
+.love-you{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:38px;
+
+    color:#ff9bd8;
+
+    text-shadow:
+
+    0 0 15px rgba(255,79,172,.5);
+
+}
+
+
+.final-hearts{
+
+    font-size:22px;
+
+    margin-top:12px;
+
+    letter-spacing:8px;
+
+}
+
+
+@media(max-width:700px){
+
+    .final-birthday-content h1{
+
+        font-size:50px;
+
+    }
+
+
+    .final-birthday-content h2{
+
+        font-size:32px;
+
+    }
+
+
+    .final-photo{
+
+        width:155px;
+
+        height:180px;
+
+    }
+
+
+    .final-birthday-text{
+
+        font-size:11px;
+
+        line-height:1.7;
+
+    }
+
+
+    .love-you{
+
+        font-size:32px;
+
+    }
+
+}
+/* =====================================================
+   SCREEN 10 BUTTON FIX
+===================================================== */
+
+#screen10{
+    overflow:hidden;
+    padding:20px;
+}
+
+#screen10 .final-message{
+
+    width:100%;
+    max-width:700px;
+
+    max-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:10px 20px;
+
+}
+
+#screen10 .big-heart{
+    font-size:65px;
+}
+
+#screen10 .final-message h1{
+    font-size:65px;
+    margin:5px 0;
+}
+
+#screen10 .final-message h2{
+    margin:3px 0 10px;
+}
+
+#screen10 .final-message p{
+    margin:5px 0;
+    line-height:1.5;
+}
+
+#screen10 .final-date{
+    margin:8px 0;
+}
+
+#screen10 .forever{
+    margin:5px 0 12px;
+}
+
+#screen10 .main-btn{
+    display:block;
+    position:relative;
+    z-index:100;
+
+    margin-top:5px;
+
+    flex-shrink:0;
+}
+
+
+/* MOBILE FIX */
+
+@media(max-width:700px){
+
+    #screen10 .big-heart{
+        font-size:50px;
+    }
+
+    #screen10 .final-message h1{
+        font-size:48px;
+    }
+
+    #screen10 .final-message h2{
+        font-size:20px;
+    }
+
+    #screen10 .final-message p{
+        font-size:12px;
+        line-height:1.4;
+    }
+
+    #screen10 .forever{
+        font-size:15px;
+        margin-bottom:8px;
+    }
+
+    #screen10 .main-btn{
+        padding:11px 20px;
+        font-size:13px;
+    }
+
+}
+/* =====================================================
+   SPECIAL REASON BOX EFFECT
+===================================================== */
+
+.reason-card{
+
+    position:relative;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease,
+        background .4s ease;
+
+}
+
+
+/* NORMAL HOVER */
+
+.reason-card:hover{
+
+    transform:
+        translateY(-10px)
+        scale(1.03);
+
+    border-color:#ff70c7;
+
+    box-shadow:
+        0 0 20px rgba(255,79,172,.25),
+        0 0 45px rgba(255,79,172,.12);
+
+}
+
+
+/* CLICKED SPECIAL STATE */
+
+.reason-card.special{
+
+    transform:
+        translateY(-12px)
+        scale(1.07);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,79,172,.18),
+            rgba(168,85,247,.18)
+        );
+
+    border-color:#ff8bd1;
+
+    box-shadow:
+
+        0 0 20px #ff4fac,
+
+        0 0 50px rgba(255,79,172,.45),
+
+        0 0 90px rgba(168,85,247,.25);
+
+}
+
+
+/* EMOJI */
+
+.reason-card .reason-emoji{
+
+    transition:.4s;
+
+}
+
+
+.reason-card.special .reason-emoji{
+
+    transform:
+        scale(1.35)
+        rotate(8deg);
+
+    filter:
+        drop-shadow(
+            0 0 12px #ff70c7
+        );
+
+}
+
+
+/* HEADING */
+
+.reason-card.special h3{
+
+    color:#ffd1ee;
+
+    text-shadow:
+        0 0 12px #ff4fac;
+
+}
+
+
+/* HEART GLOW */
+
+.reason-card::after{
+
+    content:"💗";
+
+    position:absolute;
+
+    right:-30px;
+
+    bottom:-30px;
+
+    font-size:70px;
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+
+.reason-card.special::after{
+
+    right:8px;
+
+    bottom:5px;
+
+    opacity:.18;
+
+    animation:
+        heartFloat 1.5s infinite alternate;
+
+}
+
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:
+            translateY(0)
+            rotate(-10deg);
+
+    }
+
+    to{
+
+        transform:
+            translateY(-10px)
+            rotate(10deg);
+
+    }
+
+}
+
+
+/* CLICK FLASH */
+
+.reason-card.special{
+
+    animation:
+        specialPop .5s ease;
+
+}
+
+
+@keyframes specialPop{
+
+    0%{
+
+        transform:
+            scale(1);
+
+    }
+
+    50%{
+
+        transform:
+            scale(1.12);
+
+    }
+
+    100%{
+
+        transform:
+            scale(1.07);
+
+    }
+
+}
+#screen3 .photo-btn{
+    margin-top:-15px;
+}
+/* =====================================================
+   LETTER REAL AUTO SCROLL
+===================================================== */
+
+.letter-box {
+    overflow: hidden;
+}
+
+.letter-scroll {
+    max-height: 60vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 8px;
+
+    scroll-behavior: smooth;
+
+    /* scrollbar hide */
+    scrollbar-width: none;
+}
+
+.letter-scroll::-webkit-scrollbar {
+    display: none;
+}
+/* =====================================================
+   FULL RESPONSIVE FIX
+   DESIGN SAME — ONLY RESPONSIVENESS
+===================================================== */
+
+/* TABLET */
+@media (max-width: 900px) {
+
+    .intro h1 {
+        font-size: 80px;
+    }
+
+    .birthday h1 {
+        font-size: 75px;
+    }
+
+    .photo-heading h2 {
+        font-size: 48px;
+    }
+
+    .photo-grid {
+        width: 90%;
+        gap: 14px;
+    }
+
+    .memory-photo img {
+        height: 190px;
+    }
+
+    .reason-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .reasons-page {
+        width: 90%;
+    }
+
+    .final-message {
+        width: 90%;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .screen {
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+
+    /* -----------------------------
+       BUTTONS
+    ----------------------------- */
+
+    .main-btn,
+    .photo-btn,
+    .surprise-btn {
+        padding: 11px 20px;
+        font-size: 12px;
+        max-width: 90%;
+    }
+
+
+    /* -----------------------------
+       MUSIC
+    ----------------------------- */
+
+    .music-btn {
+        width: 45px;
+        height: 45px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 17px;
+    }
+
+
+    /* -----------------------------
+       SCREEN 1
+    ----------------------------- */
+
+    .intro {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .tiny {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .intro h1 {
+        font-size: clamp(50px, 15vw, 70px);
+        line-height: 1.1;
+        margin: 12px 0;
+    }
+
+    .intro-text {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+
+    /* -----------------------------
+       SCREEN 2
+    ----------------------------- */
+
+    .birthday {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .date {
+        font-size: 10px;
+        padding: 6px 14px;
+        letter-spacing: 1px;
+    }
+
+    .birthday h1 {
+        font-size: clamp(50px, 15vw, 70px);
+        line-height: 1.1;
+    }
+
+    .birthday h2 {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .birthday p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .cake {
+        font-size: 65px;
+        margin: 12px 0;
+    }
+
+
+    /* -----------------------------
+       PHOTO SCREENS
+    ----------------------------- */
+
+    .photo-screen {
+        padding: 12px;
+    }
+
+    .photo-heading {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .photo-heading span {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .photo-heading h2 {
+        font-size: clamp(32px, 10vw, 45px);
+        line-height: 1.1;
+        margin: 4px 0;
+    }
+
+    .photo-heading p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+
+    /* -----------------------------
+       FIRST PHOTO
+    ----------------------------- */
+
+    .single-photo {
+        width: min(220px, 65vw);
+        padding: 8px 8px 25px;
+        margin-bottom: 12px;
+    }
+
+    .single-photo img {
+        height: min(250px, 55vh);
+    }
+
+    .single-photo p {
+        font-size: 20px;
+    }
+
+    #screen3 .photo-btn {
+        margin-top: 0;
+    }
+
+
+    /* -----------------------------
+       3 PHOTO SCREEN
+    ----------------------------- */
+
+    .photo-grid.three {
+        width: 94%;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin-bottom: 12px;
+    }
+
+    .photo-grid.three .memory-photo {
+        padding: 4px;
+    }
+
+    .photo-grid.three .memory-photo img {
+        width: 100%;
+        height: clamp(120px, 30vh, 175px);
+        object-fit: cover;
+    }
+
+
+    /* -----------------------------
+       4 PHOTO SCREEN
+    ----------------------------- */
+
+    .photo-grid.four {
+        width: 92%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .photo-grid.four .memory-photo {
+        padding: 5px;
+    }
+
+    .photo-grid.four .memory-photo img {
+        height: clamp(110px, 23vh, 155px);
+    }
+
+
+    /* -----------------------------
+       SCREEN 7
+    ----------------------------- */
+
+    .letter-page {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .envelope {
+        width: 210px;
+        height: 135px;
+        margin-bottom: 15px;
+    }
+
+    .envelope-top {
+        border-left-width: 105px;
+        border-right-width: 105px;
+        border-top-width: 75px;
+    }
+
+    .letter-icon {
+        top: 50px;
+        font-size: 30px;
+    }
+
+    .letter-page h2 {
+        font-size: 48px;
+        line-height: 1.1;
+    }
+
+    .letter-page p {
+        font-size: 12px;
+        margin: 5px 0 15px;
+    }
+
+
+    /* -----------------------------
+       SCREEN 8
+    ----------------------------- */
+
+    #screen8 {
+        padding: 12px;
+        overflow: hidden;
+    }
+
+    .reasons-page {
+        width: 100%;
+        max-height: 100%;
+        padding: 5px;
+    }
+
+    .reasons-page > span {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .reasons-page h2 {
+        font-size: clamp(35px, 11vw, 48px);
+        line-height: 1;
+        margin: 5px 0 15px;
+    }
+
+    .reason-container {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .reason-card {
+        padding: 10px 7px;
+        border-radius: 13px;
+    }
+
+    .reason-emoji {
+        font-size: 25px;
+    }
+
+    .reason-card h3 {
+        font-size: 11px;
+        margin: 5px 0;
+    }
+
+    .reason-card p {
+        font-size: 8px;
+        line-height: 1.45;
+    }
+
+    .reason-card.special {
+        transform: scale(1.03);
+    }
+
+
+    /* -----------------------------
+       SCREEN 9
+    ----------------------------- */
+
+    .final-content {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .gift {
+        font-size: 70px;
+    }
+
+    .final-content h1 {
+        font-size: clamp(45px, 13vw, 60px);
+        line-height: 1.1;
+    }
+
+    .final-content p {
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+
+    /* -----------------------------
+       SCREEN 10
+    ----------------------------- */
+
+    #screen10 {
+        padding: 12px;
+    }
+
+    #screen10 .final-message {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 12px;
+    }
+
+    #screen10 .big-heart {
+        font-size: 48px;
+    }
+
+    #screen10 .final-message h1 {
+        font-size: clamp(43px, 12vw, 55px);
+        line-height: 1.05;
+    }
+
+    #screen10 .final-message h2 {
+        font-size: 19px;
+    }
+
+    #screen10 .final-message p {
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    #screen10 .final-date {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    #screen10 .forever {
+        font-size: 14px;
+    }
+
+    #screen10 .main-btn {
+        padding: 10px 17px;
+        font-size: 11px;
+    }
+
+
+    /* -----------------------------
+       SCREEN 11
+    ----------------------------- */
+
+    .final-birthday {
+        padding: 10px;
+    }
+
+    .final-birthday-content {
+        width: 100%;
+        padding: 8px;
+    }
+
+    .final-small {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .final-birthday-content h1 {
+        font-size: clamp(42px, 13vw, 55px);
+        line-height: 1.05;
+    }
+
+    .final-birthday-content h2 {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .final-photo {
+        width: 145px;
+        height: 170px;
+        padding: 6px;
+        margin-bottom: 10px;
+    }
+
+    .final-birthday-text {
+        width: 95%;
+        font-size: 10px;
+        line-height: 1.55;
+        margin-bottom: 8px;
+    }
+
+    .love-you {
+        font-size: 28px;
+    }
+
+    .final-hearts {
+        font-size: 18px;
+        letter-spacing: 4px;
+        margin-top: 8px;
+    }
+
+
+    /* -----------------------------
+       LETTER MODAL
+    ----------------------------- */
+
+    .modal {
+        padding: 10px;
+    }
+
+    .letter-box {
+        width: 96%;
+        max-height: 88dvh;
+        padding: 28px 17px 18px;
+        border-radius: 20px;
+    }
+
+    .letter-scroll {
+        max-height: 58dvh;
+        padding-right: 3px;
+    }
+
+    .letter-heart {
+        font-size: 40px;
+    }
+
+    .letter-box h2 {
+        font-size: 45px;
+    }
+
+    .letter-box p {
+        font-size: 11px;
+        line-height: 1.65;
+        margin: 10px 0;
+    }
+
+    .close-btn {
+        top: 7px;
+        right: 12px;
+        font-size: 26px;
+    }
+
+    .letter-box .main-btn {
+        margin-top: 10px;
+    }
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .intro h1 {
+        font-size: 48px;
+    }
+
+    .birthday h1 {
+        font-size: 48px;
+    }
+
+    .photo-heading h2 {
+        font-size: 30px;
+    }
+
+    .photo-grid.three .memory-photo img {
+        height: 105px;
+    }
+
+    .photo-grid.four .memory-photo img {
+        height: 105px;
+    }
+
+    .reason-card p {
+        font-size: 7.5px;
+    }
+
+    .reason-card h3 {
+        font-size: 10px;
+    }
+
+    #screen10 .final-message h1 {
+        font-size: 40px;
+    }
+
+    .final-birthday-content h1 {
+        font-size: 40px;
+    }
+
+    .final-photo {
+        width: 130px;
+        height: 150px;
+    }
+}
